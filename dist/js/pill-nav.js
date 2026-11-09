@@ -7,6 +7,7 @@
   const sections = links.map(link => document.querySelector(link.getAttribute('href')));
   let active = 0;
   let hover = null;
+  // Posisi indikator pill pada tautan yang aktif atau disorot.
   const show = index => {
     const link = links[index];
     if (!link) return;
@@ -18,6 +19,7 @@
     links.forEach((link, i) => i === index ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
     if (hover === null) show(active);
   };
+  // Interaksi pointer, keyboard, dan klik.
   links.forEach((link, index) => {
     link.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') { hover = index; show(index); } });
     link.addEventListener('focus', () => { hover = index; show(index); });
@@ -26,8 +28,10 @@
   });
   nav.addEventListener('pointerleave', () => { hover = null; show(active); });
   let pending = false;
+  // Sesuaikan ukuran navbar dan bagian aktif saat halaman bergulir.
   const update = () => {
     pending = false;
+    nav.classList.toggle('is-compact', window.scrollY > 40);
     const marker = window.scrollY + window.innerHeight * .35;
     let current = 0;
     sections.forEach((section, index) => { if (section && section.getBoundingClientRect().top + window.scrollY <= marker) current = index; });

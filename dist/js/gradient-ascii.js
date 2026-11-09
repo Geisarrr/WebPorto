@@ -16,6 +16,7 @@ const DEFAULT_FONT = '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consola
 const SHAPES = { horizon: 0, pinch: 1, rise: 2, eclipse: 3 };
 const CLICK_EFFECTS = { none: 0, wave: 1, burst: 2 };
 
+// Shader untuk menggambar latar ASCII.
 const VERTEX = `#version 300 es
 out vec2 vUv;
 void main() {
@@ -191,6 +192,7 @@ void main() {
   outAux = vec4(reveal, scramble, 0.0, 1.0);
 }`;
 
+// Shader untuk bentuk dan tingkat kerapatan karakter.
 const GLYPHS = `
 uniform sampler2D uField;
 uniform sampler2D uAux;
@@ -419,6 +421,7 @@ const buildAtlas = (gl, characters, fontFamily) => {
 };
 
 
+// Pengaturan tampilan dan inisialisasi animasi hero.
 (function mountGradientASCII() {
 const settingsRef = { current: { colors: ['#b0bac4','#d6e2e9','#c0d5df','#e2ebef'], shape: 0, characters: ' .:+xX0S8#@', cellSize: 17, density: 0.72, glyphOpacity: 0.55, glow: 0.08, depthOfField: 0, flicker: 0.12, softness: 0.65, scale: 1, flow: 0.35, speed: 0.55, gradientOpacity: 0.55, grain: 0.02, variation: 1, mouseInteraction: true, scrambleRadius: 0.1, clickEffect: 1, intro: true, lightMode: true, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' } };
 const wakeRef = { current: null };
@@ -542,6 +545,7 @@ const wakeRef = { current: null };
       gl.uniform1f(u.uLight, s.lightMode ? 1 : 0);
     };
 
+    // Gambar setiap frame latar.
     const draw = () => {
       const s = settingsRef.current;
       const aspect = view.width / view.height;
@@ -610,6 +614,7 @@ const wakeRef = { current: null };
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
+    // Sesuaikan kanvas dengan ukuran hero.
     const resize = () => {
       const s = settingsRef.current;
       view.width = Math.max(1, container.clientWidth);
@@ -698,6 +703,7 @@ const wakeRef = { current: null };
       pointer.y = y - 0.5;
     };
 
+    // Respons karakter terhadap pergerakan pointer.
     const onPointerMove = event => {
       locate(event);
       const s = settingsRef.current;

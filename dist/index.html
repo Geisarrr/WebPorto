@@ -1,127 +1,137 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio of Mohammad Geisar Rampan, an Informatics Engineering student exploring software development and data science.">
-  <title>Geisar Rampan — Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Gaya seluruh halaman -->
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <!-- Header dan navigasi utama -->
-  <header id="top">
-    <a class="brand" href="#top">GEISAR RAMPAN</a>
-    <!-- Navbar: tautan ke setiap bagian halaman -->
-    <nav class="pill-nav" aria-label="Main navigation">
-      <span class="pill-nav__glide" aria-hidden="true"></span>
-      <a href="#top" aria-current="location">Home</a>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main>
-    <!-- Hero: judul, perkenalan, dan latar Gradient ASCII -->
-    <section class="hero">
-      <div class="hero-ascii" aria-hidden="true"><canvas></canvas></div>
-      <div class="hero-copy">
-        <h1>Building ideas<br><em>that matter.</em></h1>
-      </div>
-      <div class="hero-bottom">
-        <p>Hi, I’m Geisar. I explore software, data, and collaboration to turn ideas into useful solutions.</p>
-        <a class="round liquid-button" href="#work" aria-label="Explore selected work">↘</a>
-      </div>
-    </section>
-
-    <!-- Work: proyek pilihan -->
-    <section class="work" id="work">
-      <div class="section-head">
-        <div><h2>Selected projects<span style="color:#9eaa8a">.</span></h2></div>
-        <p>Software, data, and ideas in progress.</p>
-      </div>
-      <div class="projects">
-        <!-- Proyek: AERIS -->
-        <article>
-          <div class="project-art art-one">
-            <div class="mock browser">
-              <div class="mini">AIR INTELLIGENCE / 01</div>
-              <strong>A clearer view<br>of the air.</strong>
-              <div class="block"></div>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portfolio of Mohammad Geisar Rampan, an Informatics Engineering student exploring software development and data science.">
+    <title>Geisar Rampan — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <div class="site-frame" id="top">
+      <header class="header">
+        <nav class="nav nav-left" aria-label="Main navigation"><a href="#top">home</a><a href="#about">about</a><a href="#work">all work</a>
+        </nav>
+        <a class="monogram" href="#top" aria-label="Geisar Rampan, home">GR</a>
+        <nav class="nav nav-right" aria-label="More navigation"><a href="#expertise">expertise</a><a href="#contact">contact</a>
+        </nav>
+      </header>
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-intro"><span>Informatics Engineering<br>student &amp; builder</span><span>Based in Indonesia<br>Available for collaboration</span>
+          </div>
+          <h1 id="hero-title" aria-label="I’m Geisar and I make ideas work."><span class="hero-line"><span>i’m</span><span>Geisar</span></span><span class="hero-line"><span>and i</span><span>make</span></span><span class="hero-line"><span>ideas</span><span>work.</span></span>
+          </h1>
+          <div class="hero-bottom">
+            <p>Exploring software, data, and collaboration to turn ideas into useful solutions.</p><a href="#contact">( GET IN TOUCH ↗ )</a>
+          </div>
+          <div class="hero-portrait"><img src="images/geisar-portrait.png" alt="Monochrome portrait of Geisar Rampan with a glitch effect">
+          </div>
+          <div class="hero-index"><span>01 / INTRODUCTION</span><span>SCROLL TO EXPLORE ↓</span>
+          </div>
+        </section>
+        <section class="about section-grid" id="about">
+          <div class="section-label">( 01 — ABOUT )</div>
+          <h2>From ideas<br><span>to intelligent</span><br>systems.</h2>
+          <div class="about-copy">
+            <p>I’m Geisar, an Informatics Engineering student at Universitas Brawijaya, focused on understanding problems and building useful digital solutions.</p>
+            <p>My work brings together system analysis, backend development, and a growing interest in AI engineering. As a laboratory assistant and GDG on Campus co-lead, I enjoy sharing knowledge and building with others.</p>
+            <div class="about-focus" aria-label="Areas of focus">
+              <div><span>01</span><div><h3>System Analyst</h3><p>Requirements, UML, and system design.</p></div></div>
+              <div><span>02</span><div><h3>Backend Developer</h3><p>APIs, databases, and application architecture.</p></div></div>
+              <div><span>03</span><div><h3>AI Engineering</h3><p>Machine learning, data analysis, and AI integration.</p></div></div>
             </div>
           </div>
-          <div class="project-info">
-            <div>
-              <h3><a href="https://github.com/Geisarrr/AERIS-AI-Powered-Air-Intelligence-Platform">AERIS ↗</a></h3>
-              <p>Air quality intelligence · FastAPI, PostgreSQL &amp; Redis</p>
-            </div>
-            <span>In development</span>
+        </section>
+        <section class="expertise" id="expertise">
+          <div class="section-heading"><span>( 02 — WHAT I DO )</span>
+            <h2>Ideas meet<br>execution.</h2>
+            <p>A curious approach to building, learning, and working together.</p>
           </div>
-        </article>
-
-        <!-- Proyek: FleetDesk -->
-        <article>
-          <div class="project-art art-two"><div class="orb"></div></div>
-          <div class="project-info">
-            <div>
-              <h3><a href="https://github.com/Geisarrr/FleetDesk">FleetDesk ↗</a></h3>
-              <p>Fleet management · Laravel, React &amp; MySQL</p>
-            </div>
-            <span>In development</span>
+          <div class="expertise-grid">
+            <article><span>01</span>
+              <h3>Software<br>Development</h3>
+              <p>Building practical digital solutions with thoughtful technology.</p>
+            </article>
+            <article><span>02</span>
+              <h3>Data<br>Analysis</h3>
+              <p>Exploring data to find patterns and useful insights.</p>
+            </article>
+            <article><span>03</span>
+              <h3>Community<br>&amp; Collaboration</h3>
+              <p>Bringing people together to share ideas and learn.</p>
+            </article>
+            <article><span>04</span>
+              <h3>Learning<br>&amp; Mentoring</h3>
+              <p>Helping others grow through curiosity and collaboration.</p>
+            </article>
           </div>
-        </article>
-
-        <!-- Proyek: Education & Demographics -->
-        <article>
-          <div class="project-art art-three"><div class="mock poster">DATA<br>&amp; INSIGHT.</div></div>
-          <div class="project-info">
-            <div>
-              <h3>Education &amp; Demographics</h3>
-              <p>Indonesian education data analysis · Python</p>
-            </div>
-            <span>Data analysis</span>
+        </section>
+        <section class="work" id="work">
+          <div class="section-heading"><span>( 03 — SELECTED WORK )</span>
+            <h2>Projects with<br>purpose.</h2>
+            <p>A selection of software, data, and ideas in progress.</p>
           </div>
-        </article>
-
-        <!-- Proyek: SIMAKRS -->
-        <article>
-          <div class="project-art art-four"><div class="mock phone">SMART<br>ACADEMICS.</div></div>
-          <div class="project-info">
-            <div>
-              <h3>SIMAKRS</h3>
-              <p>Academic management system</p>
-            </div>
-            <span>Academic project</span>
+          <div class="projects">
+            <article class="project"><a class="project-art art-aeris" href="https://github.com/Geisarrr/AERIS-AI-Powered-Air-Intelligence-Platform" aria-label="View AERIS on GitHub"><span class="art-top">AIR INTELLIGENCE / 01 <span>↗</span></span><strong>AERIS<span>®</span></strong><span class="art-bottom">A clearer view<br>of the air.</span><span class="art-circle" aria-hidden="true"></span></a>
+              <div class="project-info">
+                <div>
+                  <h3><a href="https://github.com/Geisarrr/AERIS-AI-Powered-Air-Intelligence-Platform">AERIS ↗</a>
+                  </h3>
+                  <p>Air quality intelligence</p>
+                </div><span>FastAPI / PostgreSQL / Redis<br>In development</span>
+              </div>
+            </article>
+            <article class="project"><a class="project-art art-fleet" href="https://github.com/Geisarrr/FleetDesk" aria-label="View FleetDesk on GitHub"><span class="art-top">FLEET MANAGEMENT / 02 <span>↗</span></span><strong>Fleet<br>Desk<span>™</span></strong><span class="art-bottom">Movement,<br>made manageable.</span><span class="fleet-lines" aria-hidden="true"></span></a>
+              <div class="project-info">
+                <div>
+                  <h3><a href="https://github.com/Geisarrr/FleetDesk">FleetDesk ↗</a>
+                  </h3>
+                  <p>Fleet management</p>
+                </div><span>Laravel / React / MySQL<br>In development</span>
+              </div>
+            </article>
+            <article class="project">
+              <div class="project-art art-data"><span class="art-top">DATA ANALYSIS / 03</span><strong>DATA<br>&amp; INSIGHT<span>.</span></strong><span class="art-bottom">Education &amp;<br>demographics.</span><span class="data-bars" aria-hidden="true"></span>
+              </div>
+              <div class="project-info">
+                <div>
+                  <h3>Education &amp; Demographics</h3>
+                  <p>Indonesian education data analysis</p>
+                </div><span>Python<br>Data analysis</span>
+              </div>
+            </article>
+            <article class="project">
+              <div class="project-art art-simak"><span class="art-top">ACADEMIC PROJECT / 04</span><strong>SIMA<br>KRS<span>.</span></strong><span class="art-bottom">A smarter way<br>to manage academics.</span><span class="simak-grid" aria-hidden="true"></span>
+              </div>
+              <div class="project-info">
+                <div>
+                  <h3>SIMAKRS</h3>
+                  <p>Academic management system</p>
+                </div><span>Academic<br>project</span>
+              </div>
+            </article>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- About: perkenalan dan pengalaman -->
-    <section class="about" id="about">
-      <div><h2>Curious mind.<br>Collaborative spirit.</h2></div>
-      <div class="about-copy">
-        <p>I’m an Informatics Engineering student at Universitas Brawijaya, interested in software development, data science, and bringing people together around meaningful ideas.</p>
-        <small>As a laboratory assistant and GDG on Campus co-lead, I enjoy helping others learn, building communities, and turning complex problems into practical work.</small>
-      </div>
-    </section>
-
-    <!-- Contact: email dan tautan sosial -->
-    <section class="contact-section" id="contact">
-      <h2>Let's make<br><span>something good.</span></h2>
-      <a class="contact-action liquid-button" href="mailto:rampangeisar@gmail.com">Say hello ↗</a>
-      <p class="notice"><a href="https://github.com/Geisarrr">GitHub ↗</a> &nbsp;&nbsp; <a href="https://www.linkedin.com/in/geisar-rampan-233820312/">LinkedIn ↗</a></p>
-      <!-- Footer -->
-      <footer class="footer"><span>© 2026 Mohammad Geisar Rampan.</span></footer>
-    </section>
-  </main>
-
-  <!-- Animasi latar hero dan interaksi navbar -->
-  <script src="js/gradient-ascii.js" defer></script>
-  <script src="js/pill-nav.js" defer></script>
-</body>
+        </section>
+        <section class="contact" id="contact">
+          <div class="section-label">( 04 — CONTACT )</div>
+          <h2>Ready to make<br>something <span>good?</span>
+          </h2>
+          <div class="contact-copy">
+            <p>Have an idea, a project, or just want to say hello? Let’s make something meaningful together.</p><a href="mailto:rampangeisar@gmail.com">( LET’S TALK ↗ )</a>
+          </div>
+          <div class="socials"><a href="https://github.com/Geisarrr">( GitHub ↗ )</a><a href="https://www.linkedin.com/in/geisar-rampan-233820312/">( LinkedIn ↗ )</a><a href="#top">( Back to top ↑ )</a>
+          </div>
+        </section>
+      </main>
+      <footer><strong>Geisar Rampan<span>®</span></strong>
+        <div><span>SOFTWARE / DATA / COMMUNITY</span><span>© 2026 Mohammad Geisar Rampan</span>
+        </div>
+      </footer>
+    </div>
+    <script src="js/split-flap.js" defer></script>
+  </body>
 </html>

@@ -1,0 +1,33 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build:profile": "esbuild src/profile-card-entry.jsx --bundle --minify --outdir=dist/js --entry-names=profile-card.bundle --loader:.jsx=jsx --jsx=automatic",
+    "build:shape": "esbuild src/shape-blur-entry.jsx --bundle --minify --outdir=dist/js --entry-names=shape-blur.bundle --loader:.jsx=jsx --jsx=automatic",
+    "build:experience": "esbuild src/flex-carousel-entry.jsx --bundle --minify --outdir=dist/js --entry-names=flex-carousel.bundle --loader:.jsx=jsx --jsx=automatic",
+    "build:intro": "esbuild src/intro-entry.jsx --bundle --minify --outdir=dist/js --entry-names=intro.bundle --loader:.jsx=jsx --jsx=automatic"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Geisarrr/WebPorto.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Geisarrr/WebPorto/issues"
+  },
+  "homepage": "https://github.com/Geisarrr/WebPorto#readme",
+  "description": "",
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.5.0",
+    "@hugeicons/react": "^1.1.11",
+    "esbuild": "^0.28.2",
+    "motion": "^15.0.2",
+    "ogl": "^1.0.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true
+}

@@ -48,7 +48,11 @@
         };
         flip();
       };
-      window.setTimeout(play, start);
+      if (document.documentElement.classList.contains('intro-active')) {
+        window.addEventListener('portfolio:intro-complete', () => window.setTimeout(play, start + 5950), { once: true });
+      } else {
+        window.setTimeout(play, start);
+      }
     });
 
     word.replaceChildren(fragment);

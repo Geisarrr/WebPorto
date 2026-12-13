@@ -1019,3 +1019,372 @@ footer div {
     justify-content: center;
   }
 }
+
+/* Space for the React profile card in the About layout. */
+.about-card-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 55px 8%;
+}
+
+@media (max-width: 700px) {
+  .about-card-wrap {
+    padding: 48px 0;
+  }
+}
+
+/* Give the About card more space and shift it slightly left on desktop. */
+.about-card-wrap #profile-card-root {
+  width: min(100%, 390px);
+}
+
+@media (min-width: 701px) {
+  .about-card-wrap #profile-card-root {
+    transform: translateX(-24px);
+  }
+}
+
+/* ShapeBlur sits behind the hero portrait without covering the text. */
+#hero-shape-blur {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 50%;
+  width: min(55vw, 650px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  opacity: .5;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  #hero-shape-blur {
+    width: min(85vw, 420px);
+    top: 64%;
+  }
+}
+
+/* Match the blur shape to the portrait's rectangular area. */
+#hero-shape-blur {
+  top: auto;
+  bottom: 0;
+  width: min(50%, 620px);
+  height: 110%;
+  aspect-ratio: auto;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 700px) {
+  #hero-shape-blur {
+    top: auto;
+    bottom: 30px;
+    width: min(72%, 350px);
+    height: 60%;
+  }
+}
+
+/* A soft cursor-controlled blur layer above the original hero portrait. */
+.hero-portrait .hero-portrait__blur {
+  animation: none;
+  position: absolute;
+  inset: 0;
+  filter: blur(12px);
+  opacity: var(--photo-blur-opacity, 0);
+  -webkit-mask-image: radial-gradient(circle 100px at var(--photo-blur-x, 50%) var(--photo-blur-y, 50%), #000 10%, transparent 100%);
+  mask-image: radial-gradient(circle 100px at var(--photo-blur-x, 50%) var(--photo-blur-y, 50%), #000 10%, transparent 100%);
+  transition: opacity 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait .hero-portrait__blur {
+    display: none;
+  }
+}
+
+/* Hide the decorative outline while retaining the cursor blur on the photo. */
+#hero-shape-blur {
+  visibility: hidden;
+}
+
+/* Subtle red and blue chromatic distortion within the cursor lens. */
+.hero-portrait .hero-portrait__chroma {
+  position: absolute;
+  inset: 0;
+  animation: none;
+  opacity: calc(var(--photo-blur-opacity, 0) * .35);
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(circle 45px at var(--photo-blur-x, 50%) var(--photo-blur-y, 50%), #000 10%, transparent 100%);
+  mask-image: radial-gradient(circle 45px at var(--photo-blur-x, 50%) var(--photo-blur-y, 50%), #000 10%, transparent 100%);
+  transition: opacity 180ms ease;
+}
+
+.hero-portrait .hero-portrait__chroma--red {
+  transform: translateX(-3px);
+  filter: grayscale(1) sepia(1) saturate(12) hue-rotate(310deg) contrast(1.35) blur(1px);
+}
+
+.hero-portrait .hero-portrait__chroma--blue {
+  transform: translateX(3px);
+  filter: grayscale(1) sepia(1) saturate(12) hue-rotate(175deg) contrast(1.35) blur(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait .hero-portrait__chroma {
+    display: none;
+  }
+}
+
+/* Red and blue color separation synced with the four-second portrait glitch. */
+.hero-portrait .hero-glitch-color {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+  animation: portrait-color-glitch 4s linear infinite;
+  pointer-events: none;
+}
+
+.hero-portrait .hero-glitch-color--red {
+  transform: translateX(-4px);
+  filter: grayscale(1) sepia(1) saturate(12) hue-rotate(310deg) contrast(1.35);
+}
+
+.hero-portrait .hero-glitch-color--blue {
+  transform: translateX(4px);
+  filter: grayscale(1) sepia(1) saturate(12) hue-rotate(175deg) contrast(1.35);
+}
+
+@keyframes portrait-color-glitch {
+  0%, 93%, 94%, 95%, 96%, 100% { opacity: 0; }
+  93.2% { opacity: .45; }
+  94.3% { opacity: .3; }
+  95.3% { opacity: .4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait .hero-glitch-color {
+    animation: none;
+  }
+}
+
+
+/* Fade the color distortion near the portrait's rectangular edges. */
+.hero-portrait .hero-portrait__chroma {
+  -webkit-mask-image:
+    radial-gradient(circle 45px at var(--photo-blur-x, 50%) var(--photo-blur-y, 50%), #000 10%, transparent 100%),
+    linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+    linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 45px at var(--photo-blur-x, 50%) var(--photo-blur-y, 50%), #000 10%, transparent 100%),
+    linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+    linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+
+/* Blend the timed glitch into the page before it reaches the image edges. */
+.hero-portrait .hero-glitch-color {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+/* Experience carousel in the What I Do section. */
+.expertise .experience-carousel-wrap {
+  width: 100%;
+  height: clamp(400px, 58vh, 620px);
+  border-top: 1px solid var(--line);
+}
+
+#experience-carousel {
+  width: 100%;
+  height: 100%;
+}
+
+.expertise .experience-hint {
+  margin: 0;
+  padding: 0 0 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.experience-hint span {
+  margin-left: 5px;
+}
+
+@media (min-width: 701px) {
+  .expertise .section-heading {
+    padding-bottom: clamp(24px, 4vh, 48px);
+  }
+}
+
+@media (max-width: 700px) {
+  .expertise .experience-carousel-wrap {
+    height: 460px;
+  }
+}
+
+.expertise .section-heading > span {
+  white-space: nowrap;
+}
+
+/* Remove the page-edge dividers across all sections. */
+.header,
+.hero,
+.about,
+.expertise,
+.work,
+.contact,
+footer {
+  border-left: 0;
+  border-right: 0;
+}
+
+/* Let the experience carousel extend beyond the page's inner padding. */
+.expertise .experience-carousel-wrap {
+  width: calc(100% + 9.89%);
+  margin-left: -4.945%;
+  height: clamp(460px, 65vh, 760px);
+}
+
+@media (max-width: 700px) {
+  .expertise .experience-carousel-wrap {
+    width: calc(100% + 11.12%);
+    margin-left: -5.56%;
+    height: 520px;
+  }
+}
+
+/* Keep the carousel visually open, with a subtle keyboard focus cue. */
+.expertise .experience-carousel-wrap {
+  border: 0;
+}
+
+.expertise .flex-carousel:focus-visible {
+  box-shadow: none;
+  outline: 1px solid rgba(80, 80, 80, .3);
+  outline-offset: -2px;
+}
+
+/* A brief introduction before the portfolio. */
+.intro-screen {
+  display: none;
+}
+
+.intro-active {
+  overflow: hidden;
+}
+
+.intro-active .intro-screen {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  font-size: clamp(28px, 5vw, 70px);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  transition: opacity 1400ms ease, visibility 1400ms;
+}
+
+.intro-active .intro-screen--exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-active .intro-screen {
+    transition: none;
+  }
+}
+
+/* Reveal the hero after the intro has fully faded out. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro-active .header,
+  .intro-active .hero h1,
+  .intro-active .hero-portrait,
+  .intro-active .hero-intro,
+  .intro-active .hero-bottom,
+  .intro-active .hero-index {
+    opacity: 0;
+  }
+
+  .hero-entering .header {
+    animation: hero-nav-enter 1s cubic-bezier(.22, 1, .36, 1) 2.5s both;
+  }
+
+  .hero-entering .hero h1 {
+    animation: hero-rise-in 1.2s cubic-bezier(.22, 1, .36, 1) 1.3s both;
+  }
+
+  .hero-entering .hero-portrait {
+    animation: hero-rise-in 1.3s cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  .hero-entering .hero-intro,
+  .hero-entering .hero-bottom,
+  .hero-entering .hero-index {
+    animation: hero-fade-in 1s ease 2.5s both;
+  }
+}
+
+@keyframes hero-rise-in {
+  from { opacity: 0; translate: 0 55px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes hero-nav-enter {
+  from { opacity: 0; translate: 0 -35px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes hero-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Reveal the portrait first, then each headline word in reading order. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-entering .hero-portrait {
+    animation-duration: 2s;
+  }
+
+  .hero-entering .hero h1 {
+    opacity: 1;
+    animation: none;
+  }
+
+  .hero-entering .hero-line > span {
+    animation: hero-rise-in 1.45s cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  .hero-entering .hero-line:nth-child(1) > span:first-child { animation-delay: 2s; }
+  .hero-entering .hero-line:nth-child(1) > span:last-child { animation-delay: 2.5s; }
+  .hero-entering .hero-line:nth-child(2) > span:first-child { animation-delay: 3s; }
+  .hero-entering .hero-line:nth-child(2) > span:last-child { animation-delay: 3.5s; }
+  .hero-entering .hero-line:nth-child(3) > span:first-child { animation-delay: 4s; }
+  .hero-entering .hero-line:nth-child(3) > span:last-child { animation-delay: 4.5s; }
+
+  .hero-entering .header {
+    animation-delay: 5.95s;
+    animation-duration: 1.4s;
+  }
+
+  .hero-entering .hero-intro,
+  .hero-entering .hero-bottom,
+  .hero-entering .hero-index {
+    animation-delay: 5.95s;
+    animation-duration: 1.4s;
+  }
+}
+
+/* Keep the remaining scroll hint aligned to the right. */
+.hero-index {
+  justify-content: flex-end;
+}

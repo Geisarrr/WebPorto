@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>document.documentElement.classList.add("intro-active"); window.setTimeout(() => { if (document.documentElement.classList.contains("intro-active")) { document.documentElement.classList.remove("intro-active"); document.documentElement.classList.add("hero-entering"); document.querySelector(".site-frame")?.removeAttribute("inert"); window.dispatchEvent(new Event("portfolio:intro-complete")); } }, 10000);</script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Portfolio of Mohammad Geisar Rampan, an Informatics Engineering student exploring software development and data science.">
@@ -9,8 +10,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="js/profile-card.bundle.css">
+    <link rel="stylesheet" href="js/shape-blur.bundle.css">
+    <link rel="stylesheet" href="js/flex-carousel.bundle.css">
   </head>
   <body>
+    <div class="intro-screen" id="intro-screen"><div id="intro-root">Glad you made it here.</div></div>
     <div class="site-frame" id="top">
       <header class="header">
         <nav class="nav nav-left" aria-label="Main navigation"><a href="#top">home</a><a href="#about">about</a><a href="#work">all work</a>
@@ -28,14 +33,15 @@
           <div class="hero-bottom">
             <p>Exploring software, data, and collaboration to turn ideas into useful solutions.</p><a href="#contact">( GET IN TOUCH ↗ )</a>
           </div>
-          <div class="hero-portrait"><img src="images/geisar-portrait.png" alt="Monochrome portrait of Geisar Rampan with a glitch effect">
+          <div id="hero-shape-blur" aria-hidden="true"></div>
+          <div class="hero-portrait"><img src="images/geisar-portrait.png" alt="Monochrome portrait of Geisar Rampan with a glitch effect"><img class="hero-glitch-color hero-glitch-color--red" src="images/geisar-portrait.png" alt="" aria-hidden="true"><img class="hero-glitch-color hero-glitch-color--blue" src="images/geisar-portrait.png" alt="" aria-hidden="true"><img class="hero-portrait__blur" src="images/geisar-portrait.png" alt="" aria-hidden="true"><img class="hero-portrait__chroma hero-portrait__chroma--red" src="images/geisar-portrait.png" alt="" aria-hidden="true"><img class="hero-portrait__chroma hero-portrait__chroma--blue" src="images/geisar-portrait.png" alt="" aria-hidden="true">
           </div>
-          <div class="hero-index"><span>01 / INTRODUCTION</span><span>SCROLL TO EXPLORE ↓</span>
+          <div class="hero-index"><span aria-label="Scroll down">↓</span>
           </div>
         </section>
         <section class="about section-grid" id="about">
           <div class="section-label">( 01 — ABOUT )</div>
-          <h2>From ideas<br><span>to intelligent</span><br>systems.</h2>
+          <div class="about-card-wrap"><div id="profile-card-root"></div></div>
           <div class="about-copy">
             <p>I’m Geisar, an Informatics Engineering student at Universitas Brawijaya, focused on understanding problems and building useful digital solutions.</p>
             <p>My work brings together system analysis, backend development, and a growing interest in AI engineering. As a laboratory assistant and GDG on Campus co-lead, I enjoy sharing knowledge and building with others.</p>
@@ -47,28 +53,14 @@
           </div>
         </section>
         <section class="expertise" id="expertise">
-          <div class="section-heading"><span>( 02 — WHAT I DO )</span>
-            <h2>Ideas meet<br>execution.</h2>
-            <p>A curious approach to building, learning, and working together.</p>
+          <div class="section-heading"><span>( 02 — EXPERIENCE )</span>
+            <h2>Beyond<br>the code.</h2>
+            <p>Communities, collaboration, and experiences that shape how I work.</p>
           </div>
-          <div class="expertise-grid">
-            <article><span>01</span>
-              <h3>Software<br>Development</h3>
-              <p>Building practical digital solutions with thoughtful technology.</p>
-            </article>
-            <article><span>02</span>
-              <h3>Data<br>Analysis</h3>
-              <p>Exploring data to find patterns and useful insights.</p>
-            </article>
-            <article><span>03</span>
-              <h3>Community<br>&amp; Collaboration</h3>
-              <p>Bringing people together to share ideas and learn.</p>
-            </article>
-            <article><span>04</span>
-              <h3>Learning<br>&amp; Mentoring</h3>
-              <p>Helping others grow through curiosity and collaboration.</p>
-            </article>
+          <div class="experience-carousel-wrap">
+            <div id="experience-carousel"></div>
           </div>
+          <p class="experience-hint">Drag to explore <span aria-hidden="true">↔</span></p>
         </section>
         <section class="work" id="work">
           <div class="section-heading"><span>( 03 — SELECTED WORK )</span>
@@ -133,5 +125,9 @@
       </footer>
     </div>
     <script src="js/split-flap.js" defer></script>
+    <script src="js/profile-card.bundle.js" defer></script>
+    <script src="js/shape-blur.bundle.js" defer></script>
+    <script src="js/flex-carousel.bundle.js" defer></script>
+    <script src="js/intro.bundle.js" defer></script>
   </body>
 </html>

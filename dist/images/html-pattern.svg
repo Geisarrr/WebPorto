@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <g id="html" fill="white" opacity=".8">
+      <path d="M0 0h20l-2 23-8 3-8-3z"/>
+      <path d="M4 5h12l-.4 3H7.5l.3 3h7.5l-.7 8-4.6 1.4-4.5-1.4-.3-4h3l.1 1.8 1.7.5 1.8-.5.3-2.8H5z" fill="black"/>
+    </g>
+  </defs>
+  <use href="#html" x="10" y="8"/><use href="#html" x="70" y="8"/>
+  <use href="#html" x="40" y="48"/><use href="#html" x="100" y="48"/>
+  <use href="#html" x="10" y="88"/><use href="#html" x="70" y="88"/>
+</svg>

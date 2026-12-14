@@ -143,3 +143,27 @@
     transition: none;
   }
 }
+
+@media (max-width: 600px) {
+  .adaptive-nav-position {
+    top: max(12px, env(safe-area-inset-top));
+  }
+
+  .adaptive-nav {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .adaptive-nav-toggle {
+    justify-self: center;
+  }
+
+  .adaptive-nav--expanded {
+    height: 132px;
+  }
+
+  .adaptive-nav-menu a {
+    display: grid;
+    min-height: 40px;
+    place-items: center;
+  }
+}

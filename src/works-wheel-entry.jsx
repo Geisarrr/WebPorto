@@ -149,7 +149,7 @@ function WorksWheel() {
   const metrics = useMemo(() => {
     const width = Math.min(size.height * 0.31 * 1.45, size.width * (size.width < 700 ? 0.55 : 0.34));
     const height = width / 1.45;
-    return { width, height, ring: height * 1.14, drum: height * 2.22, bow: height * 0.8, depth: height * 2.7, scale: Math.min(1, Math.max(0.16, (2 * Math.PI * height * 1.14 / works.length * 0.82) / (width || 1))) };
+    return { width, height, ring: height * 1.14, drum: height * 2.22, bow: 0, depth: height * 2.7, scale: Math.min(1, Math.max(0.16, (2 * Math.PI * height * 1.14 / works.length * 0.82) / (width || 1))) };
   }, [size]);
   useEffect(() => {
     const update = () => {

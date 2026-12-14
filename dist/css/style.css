@@ -470,11 +470,33 @@ a:focus-visible {
 .socials {
   grid-column:3;
   display:flex;
-  flex-direction:column;
-  align-items:flex-end;
-  gap:9px;
+  flex-direction:row;
+  justify-content:flex-end;
+  align-items:flex-start;
+  gap:12px;
   padding:20px 0;
   font-size:12px;
+}
+
+.socials a {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: color .2s ease, background-color .2s ease, transform .2s ease;
+}
+
+.socials a:hover {
+  color: var(--paper);
+  background: #1b1b19;
+  transform: translateY(-3px);
+}
+
+.socials svg {
+  width: 21px;
+  height: 21px;
 }
 
 footer {
@@ -620,6 +642,7 @@ footer div {
   .socials {
     grid-column:1;
     align-items:flex-start;
+    justify-content:flex-start;
     padding:20px 0 55px;
   }
   footer strong {
@@ -1387,4 +1410,261 @@ footer {
 /* Keep the remaining scroll hint aligned to the right. */
 .hero-index {
   justify-content: flex-end;
+}
+
+/* Technology section between experience and selected work. */
+.tech-stack {
+  min-height: 100svh;
+  padding: 32px 0 64px;
+  border-top: 1px solid var(--line);
+}
+
+.tech-stack-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+  min-height: calc(100svh - 110px);
+}
+
+.tech-stack-copy {
+  grid-column: 2;
+  grid-row: 1;
+  padding-left: 7%;
+}
+
+.tech-stack-content > .orbit-visual {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.tech-stack-kicker {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+.tech-stack-copy h2 {
+  margin: 0;
+  font-size: clamp(45px, 5vw, 76px);
+  font-weight: 500;
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+
+.tech-stack-copy h2 span {
+  color: var(--muted);
+}
+
+.tech-stack-description {
+  max-width: 360px;
+  margin: 30px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tech-stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 510px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tech-stack-list li {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  color: #555650;
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .tech-stack {
+    padding-bottom: 48px;
+  }
+
+  .tech-stack-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 55px;
+  }
+
+  .tech-stack-copy {
+    grid-column: 1;
+    grid-row: 2;
+    padding-left: 0;
+  }
+
+  .tech-stack-content > .orbit-visual {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .tech-stack-description {
+    margin: 22px 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .header {
+    position: relative;
+    height: 100px;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    padding-bottom: 16px;
+  }
+
+  .header .monogram {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .header .nav {
+    display: flex;
+    gap: clamp(8px, 2.5vw, 18px);
+    font-size: clamp(9px, 2.5vw, 11px);
+    white-space: nowrap;
+  }
+
+  .header .nav-right {
+    justify-content: flex-end;
+  }
+}
+
+/* Center the contact invitation around the animated light. */
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 105svh;
+  min-height: 105dvh;
+  padding: 80px 0 70px;
+  text-align: center;
+}
+
+.contact > .section-label {
+  position: absolute;
+  top: 35px;
+  left: 0;
+  text-align: left;
+}
+
+.contact-orb {
+  width: min(600px, 85vw, 58svh);
+  aspect-ratio: 1;
+  flex: none;
+}
+
+.contact h2 {
+  padding: 0;
+  margin: 16px 0 0;
+  font-size: clamp(24px, 3.4vw, 58px);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.contact .socials {
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin-top: 36px;
+}
+
+.contact--animated .contact-orb,
+.contact--animated .contact-word,
+.contact--animated .socials {
+  opacity: 0;
+}
+
+.contact--visible .contact-orb {
+  animation: contact-orb-enter 1.1s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.contact--visible .socials {
+  animation: contact-content-enter .9s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.contact h2 .contact-word { display: inline-block; padding: .08em .04em .16em; margin: -.08em -.04em -.16em; color: inherit; }
+.contact h2 .contact-word--muted {
+  color: #1b1b19;
+  background: linear-gradient(110deg, #8b5915 0%, #d9aa4c 24%, #fff2c3 42%, #b77b1e 55%, #ffe39a 72%, #936018 100%);
+  background-size: 160% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.contact--visible .contact-word { animation: contact-word-fade .7s ease both; }
+.contact--visible .contact-word:nth-of-type(1) { animation-delay: .65s; }
+.contact--visible .contact-word:nth-of-type(2) { animation-delay: .85s; }
+.contact--visible .contact-word:nth-of-type(3) { animation-delay: 1.05s; }
+.contact--visible .contact-word:nth-of-type(4) { animation-delay: 1.25s; }
+.contact--visible .contact-word:nth-of-type(5) { animation-delay: 1.45s; }
+.contact--visible .contact-word--muted {
+  animation: contact-word-fade .7s ease both 1.45s, contact-good-glass 1s ease forwards 2.15s, contact-good-shimmer 3.5s linear infinite;
+}
+
+.contact--visible .socials {
+  animation-delay: 1.8s;
+}
+
+@keyframes contact-orb-enter {
+  from { opacity: 0; transform: scale(.78) translateY(18px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes contact-content-enter {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes contact-word-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes contact-good-glass {
+  from { color: #1b1b19; }
+  to { color: transparent; }
+}
+
+@keyframes contact-good-shimmer {
+  from { background-position: 100% 50%; }
+  to { background-position: -67% 50%; }
+}
+
+@media (max-width: 700px) {
+  .contact {
+    padding: 80px 0 65px;
+  }
+
+  .contact h2 {
+    padding: 0;
+    font-size: clamp(17px, 4.1vw, 28px);
+  }
+
+  .contact .socials {
+    padding: 0;
+    margin-top: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact--animated .contact-orb,
+  .contact--animated .contact-word,
+  .contact--animated .socials {
+    opacity: 1;
+    animation: none;
+  }
+
+  .contact--visible .contact-word--muted {
+    color: transparent;
+    animation: none;
+  }
 }

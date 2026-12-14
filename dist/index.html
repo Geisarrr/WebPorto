@@ -13,15 +13,20 @@
     <link rel="stylesheet" href="js/profile-card.bundle.css">
     <link rel="stylesheet" href="js/shape-blur.bundle.css">
     <link rel="stylesheet" href="js/flex-carousel.bundle.css">
+    <link rel="stylesheet" href="js/tech-stack.bundle.css">
+    <link rel="stylesheet" href="js/works-wheel.bundle.css?v=2">
+    <link rel="stylesheet" href="js/contact.bundle.css">
+    <link rel="stylesheet" href="js/adaptive-nav.bundle.css">
   </head>
   <body>
     <div class="intro-screen" id="intro-screen"><div id="intro-root">Glad you made it here.</div></div>
+    <div id="adaptive-nav-root"></div>
     <div class="site-frame" id="top">
       <header class="header">
-        <nav class="nav nav-left" aria-label="Main navigation"><a href="#top">home</a><a href="#about">about</a><a href="#work">all work</a>
+        <nav class="nav nav-left" aria-label="Main navigation"><a href="#top">home</a><a href="#about">about</a><a href="#expertise">experience</a>
         </nav>
         <a class="monogram" href="#top" aria-label="Geisar Rampan, home">GR</a>
-        <nav class="nav nav-right" aria-label="More navigation"><a href="#expertise">expertise</a><a href="#contact">contact</a>
+        <nav class="nav nav-right" aria-label="More navigation"><a href="#tech-stack">tech stack</a><a href="#work">work</a><a href="#contact">contact</a>
         </nav>
       </header>
       <main>
@@ -40,7 +45,7 @@
           </div>
         </section>
         <section class="about section-grid" id="about">
-          <div class="section-label">( 01 — ABOUT )</div>
+          <div class="section-label" aria-hidden="true"></div>
           <div class="about-card-wrap"><div id="profile-card-root"></div></div>
           <div class="about-copy">
             <p>I’m Geisar, an Informatics Engineering student at Universitas Brawijaya, focused on understanding problems and building useful digital solutions.</p>
@@ -53,7 +58,7 @@
           </div>
         </section>
         <section class="expertise" id="expertise">
-          <div class="section-heading"><span>( 02 — EXPERIENCE )</span>
+          <div class="section-heading"><span aria-hidden="true"></span>
             <h2>Beyond<br>the code.</h2>
             <p>Communities, collaboration, and experiences that shape how I work.</p>
           </div>
@@ -62,60 +67,33 @@
           </div>
           <p class="experience-hint">Drag to explore <span aria-hidden="true">↔</span></p>
         </section>
+        <section class="tech-stack" id="tech-stack" aria-label="Tech stack">
+          <div id="tech-stack-root"></div>
+        </section>
         <section class="work" id="work">
-          <div class="section-heading"><span>( 03 — SELECTED WORK )</span>
+          <div class="section-heading"><span aria-hidden="true"></span>
             <h2>Projects with<br>purpose.</h2>
             <p>A selection of software, data, and ideas in progress.</p>
           </div>
-          <div class="projects">
-            <article class="project"><a class="project-art art-aeris" href="https://github.com/Geisarrr/AERIS-AI-Powered-Air-Intelligence-Platform" aria-label="View AERIS on GitHub"><span class="art-top">AIR INTELLIGENCE / 01 <span>↗</span></span><strong>AERIS<span>®</span></strong><span class="art-bottom">A clearer view<br>of the air.</span><span class="art-circle" aria-hidden="true"></span></a>
-              <div class="project-info">
-                <div>
-                  <h3><a href="https://github.com/Geisarrr/AERIS-AI-Powered-Air-Intelligence-Platform">AERIS ↗</a>
-                  </h3>
-                  <p>Air quality intelligence</p>
-                </div><span>FastAPI / PostgreSQL / Redis<br>In development</span>
-              </div>
-            </article>
-            <article class="project"><a class="project-art art-fleet" href="https://github.com/Geisarrr/FleetDesk" aria-label="View FleetDesk on GitHub"><span class="art-top">FLEET MANAGEMENT / 02 <span>↗</span></span><strong>Fleet<br>Desk<span>™</span></strong><span class="art-bottom">Movement,<br>made manageable.</span><span class="fleet-lines" aria-hidden="true"></span></a>
-              <div class="project-info">
-                <div>
-                  <h3><a href="https://github.com/Geisarrr/FleetDesk">FleetDesk ↗</a>
-                  </h3>
-                  <p>Fleet management</p>
-                </div><span>Laravel / React / MySQL<br>In development</span>
-              </div>
-            </article>
-            <article class="project">
-              <div class="project-art art-data"><span class="art-top">DATA ANALYSIS / 03</span><strong>DATA<br>&amp; INSIGHT<span>.</span></strong><span class="art-bottom">Education &amp;<br>demographics.</span><span class="data-bars" aria-hidden="true"></span>
-              </div>
-              <div class="project-info">
-                <div>
-                  <h3>Education &amp; Demographics</h3>
-                  <p>Indonesian education data analysis</p>
-                </div><span>Python<br>Data analysis</span>
-              </div>
-            </article>
-            <article class="project">
-              <div class="project-art art-simak"><span class="art-top">ACADEMIC PROJECT / 04</span><strong>SIMA<br>KRS<span>.</span></strong><span class="art-bottom">A smarter way<br>to manage academics.</span><span class="simak-grid" aria-hidden="true"></span>
-              </div>
-              <div class="project-info">
-                <div>
-                  <h3>SIMAKRS</h3>
-                  <p>Academic management system</p>
-                </div><span>Academic<br>project</span>
-              </div>
-            </article>
-          </div>
+          <div id="works-wheel-root"></div>
         </section>
         <section class="contact" id="contact">
-          <div class="section-label">( 04 — CONTACT )</div>
-          <h2>Ready to make<br>something <span>good?</span>
+          <div class="contact-orb" id="contact-orb-root" aria-hidden="true"></div>
+          <h2 aria-label="Ready to make something good?"><span class="contact-word" aria-hidden="true">Ready</span> <span class="contact-word" aria-hidden="true">to</span> <span class="contact-word" aria-hidden="true">make</span> <span class="contact-word" aria-hidden="true">something</span> <span class="contact-word contact-word--muted" aria-hidden="true">good?</span>
           </h2>
-          <div class="contact-copy">
-            <p>Have an idea, a project, or just want to say hello? Let’s make something meaningful together.</p><a href="mailto:rampangeisar@gmail.com">( LET’S TALK ↗ )</a>
-          </div>
-          <div class="socials"><a href="https://github.com/Geisarrr">( GitHub ↗ )</a><a href="https://www.linkedin.com/in/geisar-rampan-233820312/">( LinkedIn ↗ )</a><a href="#top">( Back to top ↑ )</a>
+          <div class="socials" aria-label="Contact links">
+            <a href="mailto:rampangeisar@gmail.com" aria-label="Email: rampangeisar@gmail.com" title="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="m3 6 9 7 9-7"></path></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/geisar-rampan-233820312/" aria-label="LinkedIn Geisar Rampan" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.7 2 2 2.67 2 3.5v17c0 .83.7 1.5 1.55 1.5h16.9c.85 0 1.55-.67 1.55-1.5v-17c0-.83-.7-1.5-1.55-1.5ZM7.93 18.75H4.96V9.2h2.97v9.55ZM6.45 7.9a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.3 10.85h-2.96V14.1c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.73H9.51V9.2h2.84v1.31h.04a3.11 3.11 0 0 1 2.8-1.54c3 0 3.56 1.97 3.56 4.53v5.25Z"></path></svg>
+            </a>
+            <a href="https://github.com/Geisarrr" aria-label="GitHub Geisarrr" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12Z"></path></svg>
+            </a>
+            <a href="https://www.instagram.com/grampannn/" aria-label="Instagram grampannn" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+            </a>
           </div>
         </section>
       </main>
@@ -129,5 +107,9 @@
     <script src="js/shape-blur.bundle.js" defer></script>
     <script src="js/flex-carousel.bundle.js" defer></script>
     <script src="js/intro.bundle.js" defer></script>
+    <script src="js/tech-stack.bundle.js" defer></script>
+    <script src="js/works-wheel.bundle.js?v=2" defer></script>
+    <script src="js/contact.bundle.js" defer></script>
+    <script src="js/adaptive-nav.bundle.js" defer></script>
   </body>
 </html>

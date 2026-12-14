@@ -1,0 +1,149 @@
+.site-frame { overflow: clip; }
+.works-wheel-track { position: relative; height: calc(min(860px, 90vh) + 560vh); }
+.works-wheel { position: sticky; top: 0; height: min(860px, 90vh); min-height: 580px; width: 100%; overflow: hidden; color: #1b1b19; user-select: none; }
+.works-stage { position: absolute; inset: 0; }
+.works-wheel-inner { position: absolute; top: 50%; left: 50%; transform-style: preserve-3d; }
+.works-wheel-card { position: absolute; backface-visibility: hidden; color: inherit; text-decoration: none; }
+.works-folder-scale { position: relative; display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; }
+.works-card-face { position: relative; display: block; overflow: hidden; width: 100%; height: 100%; border-radius: 12px; box-shadow: 0 18px 40px -18px #1616164a; }
+.works-card-image { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.works-card-content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 9%; gap: 4px; }
+.works-card-content strong { font-size: clamp(15px, 3vw, 32px); letter-spacing: -.04em; }
+.works-card-content small { font-size: clamp(8px, 1vw, 12px); }
+.works-card-logo, .works-card-monogram { width: 30px; height: 30px; margin-bottom: auto; }
+.works-card-monogram { display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-weight: 700; }
+.works-card-aeris { background: #dbeae6; color: #16473e; }
+.works-card-fleet { background: #e6eeec; color: #143b35; }
+.works-card-better { background: #e7eee3; color: #315d3d; }
+.works-card-panenku { background: #e0ebd8; color: #325b32; }
+.works-card-fraud { background: #e4eaf0; color: #273e55; }
+.works-card-tlc { background: #f1e7cf; color: #59431e; }
+.works-card-loan { background: #172135; color: #f4f8fb; }
+.works-card-iels { background: #e8e4da; color: #504536; }
+.works-card-action { position: absolute; right: 6%; bottom: 8%; z-index: 30; display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #fff; color: #222; box-shadow: 0 4px 14px #0002; transition: transform .2s; }
+.works-card-action svg { width: 21px; height: 21px; }
+.works-card-action:hover, .works-card-action:focus-visible { transform: scale(1.1); }
+.works-wheel-label { position: absolute; inset: 0; display: grid; align-content: center; justify-content: center; pointer-events: none; font-size: clamp(30px, 5vw, 68px); line-height: .92; letter-spacing: -.07em; text-align: center; }
+.works-wheel-label span { position: absolute; margin-left: 1em; font-size: .2em; }
+.works-wheel-title { position: absolute; top: 50%; left: 7%; max-width: 35%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; opacity: 0; pointer-events: none; }
+.works-wheel-title span, .works-wheel-title small { font-size: 11px; letter-spacing: .06em; }
+.works-wheel-title strong { font-size: clamp(28px, 4vw, 60px); letter-spacing: -.06em; overflow-wrap: anywhere; }
+.works-wheel-index { position: absolute; top: 7%; right: 5%; list-style: none; margin: 0; padding: 0; text-align: right; opacity: 0; transform: translateX(36px); visibility: hidden; transition: opacity .65s ease, transform .65s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .65s; }
+.works-wheel-index.is-visible { opacity: 1; transform: translateX(0); visibility: visible; transition-delay: 0s; }
+.works-wheel-index li { padding: 5px 0; color: #999; font-size: 11px; }
+.works-wheel-index li span { margin-left: 8px; }
+.works-wheel-index li.is-active { color: #161616; }
+.works-wheel-controls { position: absolute; bottom: 4%; left: 50%; display: flex; align-items: center; gap: 15px; transform: translateX(-50%); white-space: nowrap; font-size: 9px; letter-spacing: .08em; color: #777; }
+.works-wheel-controls button { width: 34px; height: 34px; border: 1px solid #c9c9c5; border-radius: 50%; background: transparent; color: #222; cursor: pointer; font-size: 16px; }
+.works-wheel-controls button:hover { background: #1b1b19; color: #fff; }
+@media (max-width: 700px) { .works-wheel-track { height: calc(min(620px, 100svh) + 560vh); } .works-wheel { height: min(620px, 100svh); min-height: 0; } .works-wheel-title { top: 16%; left: 6%; max-width: 48%; } .works-wheel-title strong { font-size: 28px; } .works-wheel-index { top: 5%; right: 5%; } .works-wheel-index li { font-size: 10px; } }
+@media (prefers-reduced-motion: reduce) { .works-card-action, .works-wheel-index { transition: none; } }
+
+.project-about {
+  width: min(560px, calc(100% - 40px));
+  max-height: min(720px, calc(100% - 40px));
+  padding: clamp(24px, 5vw, 44px);
+  border: 1px solid #dededb;
+  border-radius: 24px;
+  background: #fafaf8;
+  color: #1b1b19;
+  box-shadow: 0 30px 100px #0003;
+}
+
+.project-about::backdrop {
+  background: #1b1b194d;
+  backdrop-filter: blur(5px);
+  animation: project-about-backdrop .65s ease both;
+}
+
+.project-about--closing::backdrop {
+  animation: project-about-backdrop .6s ease reverse both;
+}
+
+@keyframes project-about-backdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-about::backdrop { animation: none; }
+}
+
+.project-about-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #888;
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+.project-about-header button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #dededb;
+  border-radius: 50%;
+  background: transparent;
+  color: #222;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+.project-about h3 {
+  margin: 25px 0 15px;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1;
+  letter-spacing: -.06em;
+  overflow-wrap: anywhere;
+}
+
+.project-about-description,
+.project-about-section p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555650;
+}
+
+.project-about-section {
+  margin-top: 26px;
+}
+
+.project-about-section h4 {
+  margin: 0 0 9px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.project-about-section ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-about-section li {
+  padding: 6px 10px;
+  border: 1px solid #dededb;
+  border-radius: 100px;
+  font-size: 12px;
+}
+
+.project-about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 30px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.project-about-link svg {
+  width: 18px;
+  height: 18px;
+}

@@ -6,7 +6,11 @@
     "build:profile": "esbuild src/profile-card-entry.jsx --bundle --minify --outdir=dist/js --entry-names=profile-card.bundle --loader:.jsx=jsx --jsx=automatic",
     "build:shape": "esbuild src/shape-blur-entry.jsx --bundle --minify --outdir=dist/js --entry-names=shape-blur.bundle --loader:.jsx=jsx --jsx=automatic",
     "build:experience": "esbuild src/flex-carousel-entry.jsx --bundle --minify --outdir=dist/js --entry-names=flex-carousel.bundle --loader:.jsx=jsx --jsx=automatic",
-    "build:intro": "esbuild src/intro-entry.jsx --bundle --minify --outdir=dist/js --entry-names=intro.bundle --loader:.jsx=jsx --jsx=automatic"
+    "build:intro": "esbuild src/intro-entry.jsx --bundle --minify --outdir=dist/js --entry-names=intro.bundle --loader:.jsx=jsx --jsx=automatic",
+    "build:tech": "esbuild src/tech-stack-entry.jsx --bundle --minify --outdir=dist/js --entry-names=tech-stack.bundle --loader:.jsx=jsx --jsx=automatic",
+    "build:works": "esbuild src/works-wheel-entry.jsx --bundle --minify --outdir=dist/js --entry-names=works-wheel.bundle --loader:.jsx=jsx --jsx=automatic",
+    "build:contact": "esbuild src/contact-entry.jsx --bundle --minify --outdir=dist/js --entry-names=contact.bundle --loader:.jsx=jsx --jsx=automatic",
+    "build:nav": "esbuild src/adaptive-nav-entry.jsx --bundle --minify --outdir=dist/js --entry-names=adaptive-nav.bundle --loader:.jsx=jsx --jsx=automatic"
   },
   "repository": {
     "type": "git",
@@ -27,7 +31,8 @@
     "motion": "^15.0.2",
     "ogl": "^1.0.11",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "simple-icons": "^16.41.0"
   },
   "private": true
 }
